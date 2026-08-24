@@ -4,7 +4,6 @@ import * as userRepository from "../repositories/user.repository.js";
 import * as userTokenRepository from "../repositories/user-tokens.repository.js";
 import { purchaseQueue } from "../queues/purchase.queue.js";
 
-import mongoose from "mongoose";
 export async function getProducts(token) {
   const sale = await productRepository.findActiveFlashSales();
   console.log("[GET PRODUCTS][SERVICE]: CHECK ACTIVE PRODUCTS", sale);
@@ -25,7 +24,6 @@ export async function getProducts(token) {
 }
 
 export async function purchaseProduct(saleId, requestId, token) {
-  const session = await mongoose.startSession();
 
   const userTokenData = await userTokenRepository.findOne({ token });
 
